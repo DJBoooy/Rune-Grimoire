@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grimoire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'RunesFont';
+  src: url('data:font/ttf;base64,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') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07060a;--bg-card:#0f0d14;--bg-hover:#141118;
+  --border:#2a2040;--border-glow:#4a3870;
+  --text:#d8c89a;--dim:#7a6a4a;
+  --gold:#c4923a;--gold-b:#e8b84b;
+  --red:#8b1a1a;--red-t:#cc4040;--red-glow:rgba(140,20,20,.25);
+  --purple:#5030a0;
+  --modal:#0c0a12;--search:#12101a;
+  --f-title:'Cinzel Decorative',serif;
+  --f-head:'Cinzel',serif;
+  --f-body:'Crimson Pro',serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border-glow);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;background:rgba(7,6,10,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:1.25rem 2rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.site-title{font-family:var(--f-title);font-size:2rem;color:var(--gold-b);letter-spacing:.3em;text-shadow:0 0 30px rgba(232,184,75,.35),0 0 60px rgba(232,184,75,.1)}
+.title-ornament{color:var(--gold);opacity:.5;margin:0 .75rem;font-size:.9rem;vertical-align:middle;letter-spacing:0}
+.search-wrap{width:100%;max-width:580px;position:relative}
+.search-wrap input{width:100%;background:var(--search);border:1px solid var(--border);border-radius:3px;padding:.55rem 1rem .55rem 2.4rem;color:var(--text);font-family:var(--f-body);font-size:1rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.search-wrap input::placeholder{color:var(--dim);font-style:italic}
+.search-wrap input:focus{border-color:var(--border-glow);box-shadow:0 0 12px rgba(80,48,160,.2)}
+.search-icon{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none;font-size:.9rem}
+
+/* TABS */
+nav.tabs{display:flex;justify-content:center;border-bottom:1px solid var(--border);background:rgba(7,6,10,.8);position:sticky;top:89px;z-index:90}
+.tab-btn{background:none;border:none;border-bottom:2px solid transparent;padding:.55rem 2rem;font-family:var(--f-head);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);cursor:pointer;transition:all .2s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--gold-b);border-bottom-color:var(--gold)}
+
+/* FILTERS */
+.filters{display:flex;flex-wrap:wrap;gap:.45rem;padding:.9rem 2rem;justify-content:center;background:rgba(7,6,10,.5)}
+.filter-btn{background:none;border:1px solid var(--border);border-radius:2px;padding:.2rem .7rem;font-family:var(--f-head);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);cursor:pointer;transition:all .2s}
+.filter-btn:hover{border-color:var(--border-glow);color:var(--text)}
+.filter-btn.active{background:var(--gold);border-color:var(--gold);color:#000}
+.filter-btn[data-cat="Forbidden"].active{background:var(--red);border-color:var(--red-t);color:#fff}
+
+/* MAIN */
+main{max-width:1440px;margin:0 auto;padding:1.5rem 2rem 6rem;position:relative}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+.toolbar{display:flex;gap:.6rem;justify-content:flex-end;margin-bottom:.9rem}
+.result-count{font-family:var(--f-head);font-size:.68rem;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-bottom:1rem}
+
+/* SPELL CARDS */
+.spells-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.1rem}
+.spell-card{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:1.2rem;transition:border-color .2s,box-shadow .2s,background .2s;position:relative;overflow:hidden}
+.spell-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--purple);opacity:0;transition:opacity .2s}
+.spell-card:hover{border-color:var(--border-glow);box-shadow:0 4px 24px rgba(50,25,100,.2);background:var(--bg-hover)}
+.spell-card:hover::before{opacity:1}
+.spell-card.forbidden{border-color:rgba(139,26,26,.4)}
+.spell-card.forbidden::before{background:var(--red);opacity:.5}
+.spell-card.forbidden:hover{border-color:rgba(204,64,64,.5);box-shadow:0 4px 24px var(--red-glow)}
+.spell-card.taboo{border-color:rgba(120,40,140,.35)}
+.spell-card.taboo::before{background:#8030b0;opacity:.5}
+
+.spell-name{font-family:var(--f-head);font-size:1.1rem;color:var(--gold-b);letter-spacing:.05em;margin-bottom:.1rem}
+.spell-card.forbidden .spell-name{color:var(--red-t)}
+.spell-translation{font-style:italic;color:var(--dim);font-size:.9rem;margin-bottom:.65rem}
+.spell-desc{font-size:.92rem;color:var(--text);line-height:1.5;margin-bottom:.9rem}
+.spell-desc.empty{color:var(--dim);font-style:italic}
+.spell-footer{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+
+.badge{font-family:var(--f-head);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .45rem;border-radius:2px}
+.badge-forbidden{color:var(--red-t);border:1px solid rgba(204,64,64,.35)}
+.badge-taboo{color:#b060d0;border:1px solid rgba(160,60,180,.3)}
+.badge-cat{color:var(--purple);border:1px solid rgba(80,48,160,.3);color:#8070c0}
+
+.rune-chips{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.65rem}
+.rune-chip{background:rgba(196,146,58,.07);border:1px solid rgba(196,146,58,.22);border-radius:2px;padding:.12rem .45rem;font-family:var(--f-head);font-size:.68rem;color:var(--gold);cursor:pointer;transition:all .15s;text-decoration:none}
+.rune-chip:hover{background:rgba(196,146,58,.18);border-color:var(--gold);color:var(--gold-b)}
+
+/* RUNE CARDS */
+.runes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem}
+.rune-card{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:1rem;text-align:center;transition:border-color .2s,box-shadow .2s;cursor:default;scroll-margin-top:160px}
+.rune-card:hover{border-color:var(--border-glow);box-shadow:0 2px 14px rgba(50,25,100,.15)}
+.rune-card:target{border-color:var(--gold);box-shadow:0 0 20px rgba(196,146,58,.2)}
+.rune-symbol{width:58px;height:58px;margin:0 auto .65rem;display:flex;align-items:center;justify-content:center}
+.rune-card-name{font-family:var(--f-head);font-size:.88rem;color:var(--gold-b);letter-spacing:.05em;margin-bottom:.15rem}
+.rune-card-meaning{font-style:italic;color:var(--dim);font-size:.82rem}
+.rune-card-notes{font-size:.8rem;color:var(--text);margin-top:.4rem;line-height:1.4}
+.rune-glyph{font-family:'RunesFont',serif;font-size:2.6rem;color:var(--gold);line-height:1;display:block;text-align:center;letter-spacing:-.05em;text-shadow:0 0 18px rgba(196,146,58,.35)}
+
+/* NO RESULTS */
+.no-results{text-align:center;padding:4rem 2rem;color:var(--dim);font-style:italic;grid-column:1/-1}
+.no-results strong{display:block;font-family:var(--f-head);font-size:.9rem;color:var(--dim);font-style:normal;margin-bottom:.4rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* ADD BTN */
+.add-btn{position:fixed;bottom:2rem;right:2rem;z-index:200;width:52px;height:52px;border-radius:50%;background:var(--gold);border:none;color:#000;font-size:1.6rem;cursor:pointer;box-shadow:0 4px 20px rgba(196,146,58,.4);transition:all .2s;display:flex;align-items:center;justify-content:center;font-family:var(--f-head)}
+.add-btn:hover{background:var(--gold-b);transform:scale(1.07);box-shadow:0 6px 28px rgba(232,184,75,.5)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:300;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--modal);border:1px solid var(--border-glow);border-radius:4px;padding:1.8rem;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;box-shadow:0 16px 64px rgba(0,0,0,.85),0 0 40px rgba(50,24,100,.2)}
+.modal-title{font-family:var(--f-head);font-size:1rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-b);margin-bottom:1.4rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
+.type-toggle{display:flex;border:1px solid var(--border);border-radius:3px;overflow:hidden;margin-bottom:1.4rem}
+.type-btn{flex:1;background:none;border:none;padding:.45rem;font-family:var(--f-head);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);cursor:pointer;transition:all .2s}
+.type-btn.active{background:var(--gold);color:#000}
+.form-group{margin-bottom:1.1rem}
+.form-group label{display:block;font-family:var(--f-head);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:.35rem}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--search);border:1px solid var(--border);border-radius:3px;padding:.48rem .7rem;color:var(--text);font-family:var(--f-body);font-size:1rem;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--border-glow)}
+.form-group textarea{resize:vertical;min-height:75px}
+.form-group select option{background:#1a1625}
+.checkbox-row{display:flex;align-items:center;gap:.5rem;cursor:pointer}
+.checkbox-row input[type=checkbox]{width:15px;height:15px;accent-color:var(--red);cursor:pointer}
+.checkbox-row span{font-family:var(--f-head);font-size:.75rem;letter-spacing:.08em;color:var(--red-t)}
+.modal-actions{display:flex;gap:.6rem;margin-top:1.4rem;justify-content:flex-end}
+.btn{padding:.45rem 1.3rem;border-radius:3px;font-family:var(--f-head);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:none;transition:all .2s}
+.btn-gold{background:var(--gold);color:#000}.btn-gold:hover{background:var(--gold-b)}
+.btn-ghost{background:none;border:1px solid var(--border);color:var(--dim)}.btn-ghost:hover{border-color:var(--border-glow);color:var(--text)}
+.btn-sm{padding:.28rem .7rem;font-size:.65rem}
+
+/* SPELL/RUNE FIELD TOGGLE */
+.rune-fields{display:none}
+.modal[data-mode=rune] .spell-fields{display:none}
+.modal[data-mode=rune] .rune-fields{display:block}
+
+/* data textarea */
+.data-ta{width:100%;height:260px;font-family:monospace;font-size:.72rem;background:var(--search);border:1px solid var(--border);border-radius:3px;color:var(--text);padding:.5rem;resize:vertical;outline:none}
+
+@media(max-width:640px){
+  header{padding:.9rem 1rem}
+  .site-title{font-size:1.3rem;letter-spacing:.15em}
+  main{padding:1rem 1rem 5rem}
+  .spells-grid{grid-template-columns:1fr}
+  .runes-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  nav.tabs{top:77px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="site-title"><span class="title-ornament">⸻</span>GRIMOIRE<span class="title-ornament">⸻</span></div>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input type="search" id="search-input" placeholder="Search spells, runes, descriptions…" autocomplete="off">
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="spells">Spells</button>
+  <button class="tab-btn" data-tab="runes">Rune Dictionary</button>
+</nav>
+
+<div class="filters" id="filter-row"></div>
+
+<main>
+  <div class="tab-content active" id="tab-spells">
+    <div class="toolbar">
+      <button class="btn btn-ghost btn-sm" id="export-btn">Export</button>
+      <button class="btn btn-ghost btn-sm" id="import-btn">Import</button>
+      <button class="btn btn-ghost btn-sm" id="reset-btn">Reset</button>
+    </div>
+    <div class="result-count" id="spell-count"></div>
+    <div class="spells-grid" id="spells-container"></div>
+  </div>
+  <div class="tab-content" id="tab-runes">
+    <div class="result-count" id="rune-count"></div>
+    <div class="runes-grid" id="runes-container"></div>
+  </div>
+</main>
+
+<button class="add-btn" id="add-btn" title="Add entry">+</button>
+
+<!-- ADD MODAL -->
+<div class="modal-overlay" id="add-overlay">
+  <div class="modal" id="add-modal" data-mode="spell">
+    <div class="modal-title" id="add-modal-title">Add Entry</div>
+    <div class="type-toggle">
+      <button class="type-btn active" data-type="spell">Spell</button>
+      <button class="type-btn" data-type="rune">Rune</button>
+    </div>
+    <div class="spell-fields">
+      <div class="form-group"><label>Rune Name (spell language)</label><input type="text" id="s-name" placeholder="e.g. Xeho Onu"></div>
+      <div class="form-group"><label>Translation</label><input type="text" id="s-trans" placeholder="e.g. Black Thunder"></div>
+      <div class="form-group"><label>Description</label><textarea id="s-desc" placeholder="What does this spell do?"></textarea></div>
+      <div class="form-group"><label>Category</label>
+        <select id="s-cat">
+          <option>Combat</option><option>Defense</option><option>Summoning</option>
+          <option>Transformation</option><option>Enhancement</option><option>Manipulation</option>
+          <option>Utility</option><option>Song</option><option>Forbidden</option><option>Unknown</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="checkbox-row"><input type="checkbox" id="s-forbidden"><span>⚠ Forbidden Rune</span></label>
+      </div>
+      <div class="form-group">
+        <label class="checkbox-row"><input type="checkbox" id="s-taboo"><span>⚑ Taboo / Restricted</span></label>
+      </div>
+    </div>
+    <div class="rune-fields">
+      <div class="form-group"><label>Rune Name</label><input type="text" id="r-name" placeholder="e.g. Onu"></div>
+      <div class="form-group"><label>Meaning</label><input type="text" id="r-meaning" placeholder="e.g. Lightning"></div>
+      <div class="form-group"><label>Notes (optional)</label><textarea id="r-notes" placeholder="Any additional notes…"></textarea></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="add-cancel">Cancel</button>
+      <button class="btn btn-gold" id="add-save">Add Entry</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXPORT MODAL -->
+<div class="modal-overlay" id="exp-overlay">
+  <div class="modal">
+    <div class="modal-title">Export Data</div>
+    <p style="color:var(--dim);font-size:.9rem;margin-bottom:.9rem">Copy this JSON. Paste it back with Import to restore, or save it to your repo.</p>
+    <textarea class="data-ta" id="exp-ta" readonly></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="exp-close">Close</button>
+      <button class="btn btn-gold" id="exp-copy">Copy</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMPORT MODAL -->
+<div class="modal-overlay" id="imp-overlay">
+  <div class="modal">
+    <div class="modal-title">Import Data</div>
+    <p style="color:var(--dim);font-size:.9rem;margin-bottom:.9rem">Paste exported JSON. This overwrites all current data.</p>
+    <textarea class="data-ta" id="imp-ta" placeholder="Paste JSON here…"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="imp-close">Cancel</button>
+      <button class="btn btn-gold" id="imp-confirm">Import</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  DEFAULT DATA
+// ═══════════════════════════════════════════════════
+const DEFAULT = {
+  spells: [
+    {id:1,name:"Wern",translation:"Hunt",desc:"Creates spirits that track down, and if ordered to, eliminate a target.",cat:"Summoning",forbidden:false,taboo:false},
+    {id:2,name:"Tath",translation:"World",desc:"Conjures a separate world in a chosen radius that the user can then manipulate to their will.",cat:"Manipulation",forbidden:false,taboo:false},
+    {id:3,name:"Aibu Qenirth",translation:"Air Knife",desc:"A blade of wind is made and manipulated by the user.",cat:"Combat",forbidden:false,taboo:false},
+    {id:4,name:"Far Fewruvech",translation:"Silk People",desc:"Bodies weaved of string are created and commanded.",cat:"Summoning",forbidden:false,taboo:false},
+    {id:5,name:"Paves Mez",translation:"Beast Harmony",desc:"The user's body morphs and shifts into a more animal-like state.",cat:"Transformation",forbidden:false,taboo:false},
+    {id:6,name:"Unnon Qor",translation:"Snake Hold",desc:"A snake made of magical energy is shot from the user's palm and wraps around the target.",cat:"Combat",forbidden:false,taboo:false},
+    {id:7,name:"Cong Hur",translation:"Iron Sand",desc:"The user manipulates and creates tiny balls of metallic sand that they can use for offense or defense.",cat:"Combat",forbidden:false,taboo:false},
+    {id:8,name:"Dophelaek Rebre",translation:"Ice Giant",desc:"A monstrous construct is made of solid ice and moves to the user's will.",cat:"Summoning",forbidden:false,taboo:false},
+    {id:9,name:"Ibhehuul",translation:"God",desc:"The user's speed, strength, and intelligence all increase dramatically.",cat:"Enhancement",forbidden:false,taboo:false},
+    {id:10,name:"Mos/Xarerd Fud",translation:"Brass/Iron Bell",desc:"Creates hollow constructs that the user can then use to make destructive sound waves.",cat:"Combat",forbidden:false,taboo:false},
+    {id:11,name:"Heanedos",translation:"Champion",desc:"Increases the user's strength and defense to their maximum potential.",cat:"Enhancement",forbidden:false,taboo:false},
+    {id:12,name:"Xid Esgebis",translation:"Sapphire Fish",desc:"Aquatic animals are created from the sky blue gem and used against the target.",cat:"Summoning",forbidden:false,taboo:false},
+    {id:13,name:"Dond",translation:"Guard",desc:"A barrier of energy is formed around, in front of, behind, or to either side of the user.",cat:"Defense",forbidden:false,taboo:false},
+    {id:14,name:"Verd Sen",translation:"Ground Break",desc:"Allows the user to dig their way through the ground with ease.",cat:"Utility",forbidden:false,taboo:false},
+    {id:15,name:"Nelgi Aphidul",translation:"Chaos Blade",desc:"The user's arms are covered in a dark smog-like material that shifts into the form of massive blades.",cat:"Combat",forbidden:false,taboo:false},
+    {id:16,name:"Viaki Zakhec",translation:"Flame Storm",desc:"The user is able to shoot off multiple fireballs at rapid speed.",cat:"Combat",forbidden:false,taboo:false},
+    {id:17,name:"Ulbah",translation:"Wall",desc:"A wall is created from any contacted material.",cat:"Defense",forbidden:false,taboo:false},
+    {id:18,name:"Xeho Onu",translation:"Black Thunder",desc:"A bolt of powerful black lightning is shot from the user's hands.",cat:"Combat",forbidden:false,taboo:false},
+    {id:19,name:"Yonsaleh Onjoz",translation:"Silver Thread",desc:"From the fingertips of the user sprouts threads of metallic string that can cut through any material.",cat:"Combat",forbidden:false,taboo:false},
+    {id:20,name:"Tonorth Xuth Vunikod Beno",translation:"North South East West",desc:"The full capabilities of these runes combined are unknown.",cat:"Unknown",forbidden:false,taboo:false},
+    {id:21,name:"Dosgach",translation:"Hide",desc:"The user becomes invisible.",cat:"Utility",forbidden:false,taboo:false},
+    {id:22,name:"Olwini",translation:"Rabbit",desc:"The speed of the user is greatly increased.",cat:"Enhancement",forbidden:false,taboo:false},
+    {id:23,name:"Xeho Onu Vur Aphidul",translation:"Black Lightning Storm Blade",desc:"The combination of four incredibly powerful runes creates a blast that can punch a hole through a target killing them instantly, or destroy any cover even if it's a whole building.",cat:"Combat",forbidden:false,taboo:false},
+    {id:24,name:"Fewruvech Sen",translation:"Being Break",desc:"A forbidden rune that shatters a being's body and spirit, erasing them from existence instantly.",cat:"Forbidden",forbidden:true,taboo:false},
+    {id:25,name:"Tegakod Tath",translation:"Snail World",desc:"The affected area slows down while the user moves at regular speed.",cat:"Manipulation",forbidden:false,taboo:false},
+    {id:26,name:"Pihiphuur",translation:"Cobweb",desc:"Shoots a strong and sticky net at the target.",cat:"Combat",forbidden:false,taboo:false},
+    {id:27,name:"Wagend Cinjovarn",translation:"Glass Image",desc:"Clones of the user are made and shatter like glass if hit hard enough.",cat:"Utility",forbidden:false,taboo:false},
+    {id:28,name:"Isarkun Aphidul/Qenirth",translation:"Bone Blade/Knife",desc:"The user uses their own bones as weaponry.",cat:"Combat",forbidden:false,taboo:false},
+    {id:29,name:"Zakhec Qenirth",translation:"Storm Knife",desc:"A stronger and more powerful version of Aibu Qenirth.",cat:"Combat",forbidden:false,taboo:false},
+    {id:30,name:"Xuwuk Aphidul",translation:"River Blade",desc:"A water version of Zakhec Qenirth with more power.",cat:"Combat",forbidden:false,taboo:false},
+    {id:31,name:"Selbunn Xorbraiz",translation:"Sky Song",desc:"This rune creates a 'forest' of tornadoes.",cat:"Song",forbidden:false,taboo:false},
+    {id:32,name:"Jall",translation:"Spider",desc:"Allows the user to stick to any surface as if they had a spider's setules.",cat:"Utility",forbidden:false,taboo:false},
+    {id:33,name:"Hull",translation:"Volcano",desc:"A fiery blast is shot from the user's hand in a single beam-like blast.",cat:"Combat",forbidden:false,taboo:false},
+    {id:34,name:"Nothaz Mirth",translation:"Oil Wave",desc:"A massive amount of oil is spewed from the user's mouth, which can then be combined with a fire rune to ignite.",cat:"Utility",forbidden:false,taboo:false},
+    {id:35,name:"Onu Nirle",translation:"Lightning Feather",desc:"Summons feather-like energy projections made of lightning that can be thrown at targets to cause electrical damage and stun them.",cat:"Combat",forbidden:false,taboo:false},
+    {id:36,name:"Heanedos Aphidul",translation:"Champion Blade",desc:"The user summons a massive sword with extraordinary strength and power.",cat:"Summoning",forbidden:false,taboo:false},
+    {id:37,name:"Pobami",translation:"Hammer",desc:"Increases the strength behind any hit given by the user. Typically used by melee combatants.",cat:"Enhancement",forbidden:false,taboo:false},
+    {id:38,name:"Unel Pavel",translation:"Bone Beast",desc:"Allows the user to manipulate their bones for offense and defense.",cat:"Combat",forbidden:false,taboo:false},
+    {id:39,name:"Riwec Wobrech",translation:"Ice Shape",desc:"Ice is manifested and can be shaped into anything the user can imagine.",cat:"Manipulation",forbidden:false,taboo:false},
+    {id:40,name:"Iphoc Wobrech",translation:"Water Shape",desc:"Similar to Riwec Wobrech but using any water nearby, even moisture in the air.",cat:"Manipulation",forbidden:false,taboo:false},
+    {id:41,name:"Xoh Xolidhaz",translation:"Beetle Host",desc:"The body of the user becomes a hive in which a variety of insects, mainly beetles, live inside and can be commanded.",cat:"Transformation",forbidden:false,taboo:false},
+    {id:42,name:"Jal Mez",translation:"Spirit Harmony",desc:"When used, the Paharith's own spirit is fused with that of their contracted spirit to use their powers together.",cat:"Transformation",forbidden:false,taboo:false},
+    {id:43,name:"Unnal Qaithi",translation:"Eternal Eye",desc:"The mage's eyes shift and their senses are heightened to a point that they can predict their opponent's next move. Mana is also exponentially increased.",cat:"Enhancement",forbidden:false,taboo:false},
+    {id:44,name:"Deh",translation:"Scale",desc:"The size of the user—entirely or in selected parts—can be grown or shrunk. Can also be used on equipment.",cat:"Manipulation",forbidden:false,taboo:false},
+    {id:45,name:"Kogash",translation:"Mask",desc:"Disguises the user's appearance as that of another person, or even a beast if the mage is skilled enough.",cat:"Utility",forbidden:false,taboo:false},
+    {id:46,name:"Cosh",translation:"Bath",desc:"No description recorded.",cat:"Unknown",forbidden:false,taboo:false},
+    {id:47,name:"Asilba Xorbraiz",translation:"Life Song",desc:"Gives artificial life to a puppet made from the remains of a human being, used in tandem with Yawu Volgand, or can provide healing to the injured.",cat:"Song",forbidden:false,taboo:true},
+    {id:48,name:"Mord",translation:"Alcohol",desc:"Acts as a modifier rune. Full combinations and effects not fully documented.",cat:"Unknown",forbidden:false,taboo:false},
+    {id:49,name:"Yawu Volgand",translation:"Host Change",desc:"Used to transfer the consciousness of the mage into an Asilba puppet. The practice of making and using these puppets is considered taboo.",cat:"Forbidden",forbidden:false,taboo:true},
+    {id:50,name:"Verd Wobrech",translation:"Ground Shape",desc:"No description recorded.",cat:"Manipulation",forbidden:false,taboo:false},
+    {id:51,name:"Yigriz Ralgirn",translation:"Rain Weather",desc:"Causes rain clouds to form above the area within a certain radius, resulting in anything from a light sprinkle to a heavy downpour.",cat:"Manipulation",forbidden:false,taboo:false},
+    {id:52,name:"Vekila",translation:"Fire",desc:"Creates a small ball of fire that can be used to activate secondary fire runes.",cat:"Utility",forbidden:false,taboo:false},
+    {id:53,name:"Iphoc",translation:"Water",desc:"Uses moisture in the air to create a ball of water for use with secondary water runes.",cat:"Utility",forbidden:false,taboo:false},
+    {id:54,name:"Verd",translation:"Ground",desc:"No description recorded.",cat:"Utility",forbidden:false,taboo:false},
+    {id:55,name:"Tath Onjoz",translation:"World String",desc:"No description recorded.",cat:"Unknown",forbidden:false,taboo:false},
+    {id:56,name:"Onu",translation:"Lightning",desc:"A base lightning rune used on its own or combined to power other lightning spells.",cat:"Utility",forbidden:false,taboo:false},
+    {id:57,name:"Lerkok",translation:"Spring",desc:"Used to launch a person or object depending on how it's used and targeted.",cat:"Utility",forbidden:false,taboo:false},
+    {id:58,name:"Engubo Sugo",translation:"Jewel Bubble",desc:"Forms a semi-transparent sphere around a target out of a gemstone material with a color and durability similar to diamond.",cat:"Defense",forbidden:false,taboo:false},
+    {id:59,name:"Aibu Lerkok Pobami",translation:"Air Spring Hammer",desc:"Fires a blast of air forward using the Lerkok rune with a powerful punch from the Pobami rune.",cat:"Combat",forbidden:false,taboo:false},
+    {id:60,name:"Velunsic Wobrech",translation:"Light Shape",desc:"Conjures a source of golden light that can be molded via separation, growth, shrinking, and combining into different shapes.",cat:"Manipulation",forbidden:false,taboo:false},
+    {id:61,name:"Onu Vur Nirle",translation:"Lightning Storm Feather",desc:"No description recorded.",cat:"Combat",forbidden:false,taboo:false},
+    {id:62,name:"Gelbesh Venner",translation:"Music Box",desc:"Creates a small wooden box with a speaker on one side from which a selected rune is played through. Compatible Song runes: Igre, Hull Xorbraiz, Rago, Tabol Vur.",cat:"Utility",forbidden:false,taboo:false},
+    {id:63,name:"Igre",translation:"Garden",desc:"Causes plants to sprout and grow wildly to swarm a target. Can be played via Gelbesh Venner.",cat:"Song",forbidden:false,taboo:false},
+    {id:64,name:"Hull Xorbraiz",translation:"Volcano Song",desc:"Acts similarly to Selbunn Xorbraiz by creating multiple towers of fire in the area. Can be played via Gelbesh Venner.",cat:"Song",forbidden:false,taboo:false},
+    {id:65,name:"Rago",translation:"Ocean",desc:"Sprays a large and powerful stream of water strong enough to shatter bricks. Can be played via Gelbesh Venner.",cat:"Song",forbidden:false,taboo:false},
+    {id:66,name:"Hull Pawedi",translation:"Volcano Candle",desc:"Conjures a small candle-sized flame that is launched at a target, erupting in a pillar of searing flames once it lands.",cat:"Combat",forbidden:false,taboo:false},
+    {id:67,name:"Jakard Mirth",translation:"Mud Wave",desc:"No description recorded.",cat:"Unknown",forbidden:false,taboo:false},
+    {id:68,name:"Riz",translation:"Frog",desc:"No description recorded.",cat:"Unknown",forbidden:false,taboo:false},
+    {id:69,name:"Velunsic Yond",translation:"Light Gift",desc:"No description recorded.",cat:"Unknown",forbidden:false,taboo:false},
+    {id:70,name:"Xeho Vekila",translation:"Black Fire",desc:"No description recorded.",cat:"Combat",forbidden:false,taboo:false},
+    {id:71,name:"Yogo Ebaa",translation:"Soul Feast",desc:"No description recorded.",cat:"Unknown",forbidden:false,taboo:false},
+    {id:72,name:"Engubo Velunsic",translation:"Jewel Light",desc:"No description recorded.",cat:"Unknown",forbidden:false,taboo:false},
+    {id:73,name:"Tabol Vur",translation:"Snow Storm",desc:"A special Song rune that can be played via Gelbesh Venner.",cat:"Song",forbidden:false,taboo:false}
+  ],
+  runes: [
+    {id:1,name:"Iro",meaning:"Marble",notes:""},
+    {id:2,name:"Dophal",meaning:"Salt",notes:""},
+    {id:3,name:"Vin",meaning:"Creature",notes:""},
+    {id:4,name:"Nadralia",meaning:"Flower",notes:""},
+    {id:5,name:"Ine",meaning:"Army",notes:""},
+    {id:6,name:"Bosker",meaning:"Bead",notes:""},
+    {id:7,name:"Lerkok",meaning:"Spring",notes:""},
+    {id:8,name:"Fard",meaning:"Pride",notes:""},
+    {id:9,name:"Yubrisor",meaning:"Cloud",notes:""},
+    {id:10,name:"Armulia",meaning:"Prize",notes:""},
+    {id:11,name:"Gelbesh",meaning:"Music",notes:""},
+    {id:12,name:"Uven",meaning:"Border",notes:""},
+    {id:13,name:"Lidharn",meaning:"Chalk",notes:""},
+    {id:14,name:"Soch",meaning:"Stranger",notes:""},
+    {id:15,name:"Kennip",meaning:"Bear",notes:""},
+    {id:16,name:"Vagresh",meaning:"Peak",notes:""},
+    {id:17,name:"Lek",meaning:"Leaf",notes:""},
+    {id:18,name:"Molwon",meaning:"Leather",notes:""},
+    {id:19,name:"Ebaa",meaning:"Feast",notes:""},
+    {id:20,name:"Arildu",meaning:"Arch",notes:""},
+    {id:21,name:"Vach",meaning:"Hate",notes:""},
+    {id:22,name:"Wobrach",meaning:"Ghost",notes:""},
+    {id:23,name:"Ivadesh",meaning:"Honor",notes:""},
+    {id:24,name:"Vill",meaning:"Lock",notes:""},
+    {id:25,name:"Maaganu",meaning:"Midnight",notes:""},
+    {id:26,name:"Yond",meaning:"Gift",notes:""},
+    {id:27,name:"Vuwik",meaning:"Brush",notes:""},
+    {id:28,name:"Tagas",meaning:"Fear",notes:""},
+    {id:29,name:"Tarn",meaning:"Grain",notes:""},
+    {id:30,name:"Jobru",meaning:"Pig",notes:""},
+    {id:31,name:"Riz",meaning:"Frog",notes:""},
+    {id:32,name:"Pawedi",meaning:"Candle",notes:""},
+    {id:33,name:"Pobec",meaning:"Ant",notes:""},
+    {id:34,name:"Lond",meaning:"Laugh",notes:""},
+    {id:35,name:"Jaarth",meaning:"Bird",notes:""},
+    {id:36,name:"Newek",meaning:"Dish",notes:""},
+    {id:37,name:"Raverd",meaning:"Wool",notes:""},
+    {id:38,name:"Yend",meaning:"Evil",notes:""},
+    {id:39,name:"Idras",meaning:"Horse",notes:""},
+    {id:40,name:"Jakard",meaning:"Mud",notes:""},
+    {id:41,name:"Algohos",meaning:"Village",notes:""},
+    {id:42,name:"Enjup",meaning:"Growth",notes:""},
+    {id:43,name:"Luakoz",meaning:"Heart",notes:""},
+    {id:44,name:"Hokaz",meaning:"Beach",notes:""},
+    {id:45,name:"Ubinje",meaning:"Bean",notes:""},
+    {id:46,name:"Leth",meaning:"Smoke",notes:""},
+    {id:47,name:"Vennerd",meaning:"Box",notes:""},
+    {id:48,name:"Fewruz",meaning:"Home",notes:""},
+    {id:49,name:"Urlop",meaning:"Freedom",notes:""},
+    {id:50,name:"Povis",meaning:"Hill",notes:""},
+    {id:51,name:"Dath",meaning:"Grass",notes:""},
+    {id:52,name:"Gup",meaning:"Face",notes:""},
+    {id:53,name:"Kugrup",meaning:"Shade",notes:""},
+    {id:54,name:"Harmap",meaning:"Child",notes:""},
+    {id:55,name:"Engubo",meaning:"Jewel",notes:""},
+    {id:56,name:"Zale",meaning:"Ruby",notes:""},
+    {id:57,name:"Duroz",meaning:"Sign",notes:""},
+    {id:58,name:"Nadulez",meaning:"Dream",notes:""},
+    {id:59,name:"Sugo",meaning:"Bubble",notes:""},
+    {id:60,name:"Nach",meaning:"Farm",notes:""},
+    {id:61,name:"Tabol",meaning:"Snow",notes:""},
+    {id:62,name:"Veng",meaning:"Berry",notes:""},
+    {id:63,name:"Sinevu",meaning:"Dead",notes:""},
+    {id:64,name:"Biarn",meaning:"People",notes:""},
+    {id:65,name:"Zalbole",meaning:"Peace",notes:""},
+    {id:66,name:"Gulgrung",meaning:"Birth",notes:""},
+    {id:67,name:"Guth",meaning:"Darkness",notes:""},
+    {id:68,name:"Senn",meaning:"Ink",notes:""},
+    {id:69,name:"Rago",meaning:"Ocean",notes:""},
+    {id:70,name:"Hesubra",meaning:"Dance",notes:""},
+    {id:71,name:"Mond",meaning:"Death",notes:""},
+    {id:72,name:"Zewa",meaning:"Honey",notes:""},
+    {id:73,name:"Lind",meaning:"Human",notes:""},
+    {id:74,name:"Denno",meaning:"Stranger",notes:""},
+    {id:75,name:"Velunsic",meaning:"Light",notes:""},
+    {id:76,name:"Vekila",meaning:"Fire",notes:""},
+    {id:77,name:"Zal",meaning:"Scent",notes:""},
+    {id:78,name:"Igre",meaning:"Garden",notes:""},
+    {id:79,name:"Yogo",meaning:"Soul",notes:""},
+    {id:80,name:"Zekang",meaning:"Thunder",notes:""},
+    {id:81,name:"Hagrinn",meaning:"Door",notes:""},
+    {id:82,name:"Rel",meaning:"Luck",notes:""},
+    {id:83,name:"Vaarth",meaning:"Eye",notes:""},
+    {id:84,name:"Kaphand",meaning:"Mask",notes:""},
+    {id:85,name:"Kekhou",meaning:"Cattle",notes:""},
+    {id:86,name:"Vonsod",meaning:"Cat",notes:""},
+    {id:87,name:"Zilard",meaning:"Mouse",notes:""}
+  ]
+};
+
+// ═══════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════
+const STORAGE_KEY = 'grimoire_data_v1';
+let data = loadData();
+let activeTab = 'spells';
+let activeFilter = 'All';
+let query = '';
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+  } catch(e) {}
+  return JSON.parse(JSON.stringify(DEFAULT));
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+// ═══════════════════════════════════════════════════
+//  RUNE SYMBOL
+// ═══════════════════════════════════════════════════
+function runeSymbol(name) {
+  const word = name.split(/[\s\/]+/)[0] || name;
+  const display = word.toUpperCase();
+  const size = display.length <= 3 ? '2.6rem' : display.length <= 5 ? '2rem' : display.length <= 7 ? '1.5rem' : '1.1rem';
+  return `<span class="rune-glyph" style="font-size:${size}" title="${name}">${display}</span>`;
+}
+
+// ═══════════════════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════════════════
+const CATEGORIES = ['All','Combat','Defense','Summoning','Transformation','Enhancement','Manipulation','Utility','Song','Forbidden','Unknown'];
+
+function renderFilters() {
+  const row = document.getElementById('filter-row');
+  if (activeTab !== 'spells') { row.style.display = 'none'; return; }
+  row.style.display = 'flex';
+  row.innerHTML = CATEGORIES.map(c =>
+    `<button class="filter-btn${c==='Forbidden'?' forbidden-filter':''}${activeFilter===c?' active':''}" data-cat="${c}">${c}</button>`
+  ).join('');
+  row.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => {
+    activeFilter = b.dataset.cat;
+    renderAll();
+  }));
+}
+
+function matchSpell(s) {
+  if (activeFilter !== 'All' && s.cat !== activeFilter && !(activeFilter==='Forbidden' && (s.forbidden||s.taboo))) return false;
+  if (!query) return true;
+  const q = query.toLowerCase();
+  return s.name.toLowerCase().includes(q)
+    || s.translation.toLowerCase().includes(q)
+    || s.desc.toLowerCase().includes(q)
+    || s.name.split(' ').some(w => w.toLowerCase().includes(q));
+}
+
+function matchRune(r) {
+  if (!query) return true;
+  const q = query.toLowerCase();
+  return r.name.toLowerCase().includes(q) || r.meaning.toLowerCase().includes(q) || (r.notes||'').toLowerCase().includes(q);
+}
+
+function getComponentRunes(spellName) {
+  return spellName.split(/[\s\/]+/).filter(Boolean);
+}
+
+function renderSpells() {
+  const container = document.getElementById('spells-container');
+  const filtered = data.spells.filter(matchSpell);
+  document.getElementById('spell-count').textContent = `${filtered.length} of ${data.spells.length} spell${data.spells.length!==1?'s':''}`;
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="no-results"><strong>No spells found</strong>Try a different search or filter</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(s => {
+    const components = getComponentRunes(s.name);
+    const chips = components.map(w =>
+      `<a class="rune-chip" href="#rune-${w.toLowerCase()}" onclick="switchToRunes()">${w}</a>`
+    ).join('');
+    const desc = s.desc && !s.desc.includes('No description') ? s.desc : s.desc;
+    const isEmpty = !s.desc || s.desc === 'No description recorded.';
+
+    let badges = '';
+    if (s.forbidden) badges += `<span class="badge badge-forbidden">⚠ Forbidden</span>`;
+    if (s.taboo) badges += `<span class="badge badge-taboo">⚑ Taboo</span>`;
+    badges += `<span class="badge badge-cat">${s.cat}</span>`;
+
+    return `<div class="spell-card${s.forbidden?' forbidden':''}${s.taboo?' taboo':''}">
+      <div class="spell-name">${s.name}</div>
+      <div class="spell-translation">~ ${s.translation}</div>
+      <div class="spell-desc${isEmpty?' empty':''}">
+        ${isEmpty ? '<em>No description recorded</em>' : s.desc}
+      </div>
+      <div class="spell-footer">${badges}</div>
+      ${components.length ? `<div class="rune-chips">${chips}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function renderRunes() {
+  const container = document.getElementById('runes-container');
+  const filtered = data.runes.filter(matchRune);
+  document.getElementById('rune-count').textContent = `${filtered.length} of ${data.runes.length} rune${data.runes.length!==1?'s':''}`;
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="no-results"><strong>No runes found</strong>Try a different search</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(r => `
+    <div class="rune-card" id="rune-${r.name.toLowerCase()}">
+      <div class="rune-symbol">${runeSymbol(r.name)}</div>
+      <div class="rune-card-name">${r.name}</div>
+      <div class="rune-card-meaning">${r.meaning}</div>
+      ${r.notes ? `<div class="rune-card-notes">${r.notes}</div>` : ''}
+    </div>`
+  ).join('');
+}
+
+function renderAll() {
+  renderFilters();
+  renderSpells();
+  renderRunes();
+}
+
+// ═══════════════════════════════════════════════════
+//  TABS
+// ═══════════════════════════════════════════════════
+function switchToRunes() {
+  activeTab = 'runes';
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab==='runes'));
+  document.getElementById('tab-spells').classList.remove('active');
+  document.getElementById('tab-runes').classList.add('active');
+  renderFilters();
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById(`tab-${activeTab}`).classList.add('active');
+    renderAll();
+  });
+});
+
+// ═══════════════════════════════════════════════════
+//  SEARCH
+// ═══════════════════════════════════════════════════
+document.getElementById('search-input').addEventListener('input', e => {
+  query = e.target.value.trim();
+  renderAll();
+});
+
+// ═══════════════════════════════════════════════════
+//  ADD MODAL
+// ═══════════════════════════════════════════════════
+const addOverlay = document.getElementById('add-overlay');
+const addModal = document.getElementById('add-modal');
+
+document.getElementById('add-btn').addEventListener('click', () => addOverlay.classList.add('open'));
+document.getElementById('add-cancel').addEventListener('click', () => addOverlay.classList.remove('open'));
+addOverlay.addEventListener('click', e => { if(e.target===addOverlay) addOverlay.classList.remove('open'); });
+
+document.querySelectorAll('#add-overlay .type-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#add-overlay .type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    addModal.dataset.mode = btn.dataset.type;
+  });
+});
+
+document.getElementById('add-save').addEventListener('click', () => {
+  const mode = addModal.dataset.mode;
+  if (mode === 'spell') {
+    const name = document.getElementById('s-name').value.trim();
+    const trans = document.getElementById('s-trans').value.trim();
+    if (!name || !trans) { alert('Rune name and translation required.'); return; }
+    const maxId = data.spells.reduce((m,s) => Math.max(m,s.id), 0);
+    data.spells.push({
+      id: maxId+1,
+      name, translation: trans,
+      desc: document.getElementById('s-desc').value.trim() || 'No description recorded.',
+      cat: document.getElementById('s-cat').value,
+      forbidden: document.getElementById('s-forbidden').checked,
+      taboo: document.getElementById('s-taboo').checked
+    });
+    document.getElementById('s-name').value='';
+    document.getElementById('s-trans').value='';
+    document.getElementById('s-desc').value='';
+    document.getElementById('s-forbidden').checked=false;
+    document.getElementById('s-taboo').checked=false;
+  } else {
+    const name = document.getElementById('r-name').value.trim();
+    const meaning = document.getElementById('r-meaning').value.trim();
+    if (!name || !meaning) { alert('Rune name and meaning required.'); return; }
+    const maxId = data.runes.reduce((m,r) => Math.max(m,r.id), 0);
+    data.runes.push({
+      id: maxId+1,
+      name, meaning,
+      notes: document.getElementById('r-notes').value.trim()
+    });
+    document.getElementById('r-name').value='';
+    document.getElementById('r-meaning').value='';
+    document.getElementById('r-notes').value='';
+  }
+  saveData();
+  addOverlay.classList.remove('open');
+  renderAll();
+});
+
+// ═══════════════════════════════════════════════════
+//  EXPORT / IMPORT / RESET
+// ═══════════════════════════════════════════════════
+const expOverlay = document.getElementById('exp-overlay');
+const impOverlay = document.getElementById('imp-overlay');
+
+document.getElementById('export-btn').addEventListener('click', () => {
+  document.getElementById('exp-ta').value = JSON.stringify(data, null, 2);
+  expOverlay.classList.add('open');
+});
+document.getElementById('exp-close').addEventListener('click', () => expOverlay.classList.remove('open'));
+expOverlay.addEventListener('click', e => { if(e.target===expOverlay) expOverlay.classList.remove('open'); });
+document.getElementById('exp-copy').addEventListener('click', () => {
+  navigator.clipboard.writeText(document.getElementById('exp-ta').value)
+    .then(() => { document.getElementById('exp-copy').textContent = 'Copied!'; setTimeout(()=>document.getElementById('exp-copy').textContent='Copy',2000); });
+});
+
+document.getElementById('import-btn').addEventListener('click', () => {
+  document.getElementById('imp-ta').value = '';
+  impOverlay.classList.add('open');
+});
+document.getElementById('imp-close').addEventListener('click', () => impOverlay.classList.remove('open'));
+impOverlay.addEventListener('click', e => { if(e.target===impOverlay) impOverlay.classList.remove('open'); });
+document.getElementById('imp-confirm').addEventListener('click', () => {
+  try {
+    const parsed = JSON.parse(document.getElementById('imp-ta').value);
+    if (!parsed.spells || !parsed.runes) throw new Error();
+    data = parsed;
+    saveData();
+    impOverlay.classList.remove('open');
+    renderAll();
+  } catch {
+    alert('Invalid JSON. Make sure you paste the full exported data.');
+  }
+});
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  if (confirm('Reset all data to default? This cannot be undone.')) {
+    data = JSON.parse(JSON.stringify(DEFAULT));
+    saveData();
+    renderAll();
+  }
+});
+
+// ═══════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════
+renderAll();
+</script>
+</body>
+</html>
